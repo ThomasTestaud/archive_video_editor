@@ -1,0 +1,30 @@
+[package]
+name = "archive_video_editor"
+version = "0.1.0"
+edition = "2024"
+description = "Non-destructive video archive editor: trims and excludes clips, plays them in chronological order. ffmpeg-based, ASCII interface."
+default-run = "archive_video_editor"
+
+[dependencies]
+chrono = "0.4.45"
+cpal = "0.18.2"
+eframe = "0.38.0"
+# The system's own window for choosing a folder (from the folder browser).
+rfd = "0.18.0"
+env_logger = "0.11.12"
+log = "0.4.35"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+toml = "1.2.3"
+unicode-normalization = "0.1.26"
+
+[dev-dependencies]
+png = "0.18.1"
+tempfile = "3.27.0"
+
+[profile.release]
+# A small, self-contained executable to carry around on a drive.
+lto = true
+codegen-units = 1
+strip = true
